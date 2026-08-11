@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>حساباتي | Your Name</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #241044 0%, #0b0911 45%, #050509 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            padding: 35px 15px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: #8b3dff;
+            filter: blur(150px);
+            opacity: 0.12;
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        /* الصورة */
+        .profile {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #9b5cff;
+            padding: 4px;
+            box-shadow:
+                0 0 15px #8b3dff,
+                0 0 40px rgba(139, 61, 255, 0.35);
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .welcome {
+            color: #c7b4e8;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #9b5cff,
+                transparent
+            );
+            margin: 15px auto 20px;
+        }
+
+        .description {
+            color: #bcb6c9;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* الروابط */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background: rgba(20, 18, 29, 0.8);
+            border: 1px solid rgba(155, 92, 255, 0.55);
+            border-radius: 18px;
+            padding: 17px 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .link::before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(155, 92, 255, 0.2),
+                transparent
+            );
+            transition: 0.4s;
+        }
+
+        .link:hover {
+            transform: translateY(-4px) scale(1.015);
+            border-color: #a970ff;
+            box-shadow:
+                0 0 20px rgba(139, 61, 255, 0.25);
+        }
+
+        .link:hover::before {
+            width: 100%;
+        }
+
+        .icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            margin-left: 15px;
+            background: #211a2c;
+            z-index: 1;
+        }
+
+        .link-name {
+            flex: 1;
+            text-align: right;
+            font-size: 17px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #a970ff;
+            z-index: 1;
+            transition: 0.3s;
+        }
+
+        .link:hover .arrow {
+            transform: translateX(-5px);
+        }
+
+        /* ألوان الأيقونات */
+        .instagram {
+            background: linear-gradient(45deg, #feda75, #d62976, #4f5bd5);
+        }
+
+        .tiktok {
+            background: #050505;
+            border: 1px solid #444;
+        }
+
+        .youtube {
+            background: #ff0000;
+        }
+
+        .discord {
+            background: #5865f2;
+        }
+
+        .telegram {
+            background: #229ed9;
+        }
+
+        .snapchat {
+            background: #ffe000;
+            color: black;
+        }
+
+        .twitter {
+            background: #168bd4;
+        }
+
+        .github {
+            background: #242424;
+        }
+
+        /* الفوتر */
+        footer {
+            margin-top: 35px;
+            color: #777180;
+            font-size: 13px;
+        }
+
+        .hearts {
+            color: #9b5cff;
+            font-size: 22px;
+            margin-top: 12px;
+            letter-spacing: 8px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .profile {
+                width: 110px;
+                height: 110px;
+            }
+
+            .link {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- صورتك الشخصية -->
+    <img
+        class="profile"
+        src="https://i.imgur.com/placeholder.png"
+        alt="Profile"
+    >
+
+    <!-- اسمك -->
+    <h1>malak</h1>
+
+    <div class="welcome">
+        Welcome to my world ✨
+    </div>
+
+    <div class="line"></div>
+
+    <p class="description">
+        هنا تجد جميع حساباتي على مواقع التواصل الاجتماعي
+        <br>
+        تابعني وتواصل معي من خلال الروابط التالية ❤️
+    </p>
+
+    <div class="links">
+
+        <!-- Instagram -->
+        <a class="link" href="https://instagram.com/" target="_blank">
+            <div class="icon instagram">📷</div>
+            <div class="https://www.instagram.com/f.wp9?igsh=MWVybG5nb3lmZHNj">Instagram</div>
+            <div class="arrow">‹</div>
+        </a>
+
+        <!-- TikTok -->
+        <a class="link" href="https://tiktok.com/" target="_blank">
+            <div class="icon tiktok">♪</div>
+            <div class="https://www.tiktok.com/@f.wp5?_r=1&_t=ZS-98nsfW7oCyz">TikTok</div>
+            <div class="arrow">‹</div>
+        </a>
+
+        
+        <!-- Discord -->
+        <a class="link" href="https://discord.com/" target="_blank">
+            <div class="icon discord">♟</div>
+            <div class="https://discord.gg/dxpVfBBMz">Discord</div>
+            <div class="arrow">‹</div>
+        </a>
+
+        <!-- Snapchat -->
+        <a class="link" href="https://snapchat.com/" target="_blank">
+            <div class="icon snapchat">👻</div>
+            <div class="https://www.snapchat.com/add/f.wp18?share_id=ltYD08LETog&locale=ar-EG">Snapchat</div>
+            <div class="arrow">‹</div>
+        </a> 
+
+    </div>
+
+    <footer>
+        © 2026 mhymn.com — جميع الحقوق محفوظة
+
+        <div class="hearts">
+            ♡ · ✦
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
